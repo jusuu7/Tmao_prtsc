@@ -1,0 +1,119 @@
+:root {
+  --color-text: 20 34 25;
+  --color-primary-strong: 26 55 41;
+  --font-body: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-size-caption: 0.84rem;
+  --radius-panel: 28px;
+  --radius-control: 20px;
+  --shadow-soft: 0 22px 46px rgba(18, 44, 29, 0.12);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.44);
+  --stroke-soft: rgba(147, 166, 150, 0.16);
+  --stroke-strong: rgba(59, 90, 70, 0.16);
+  --stroke-focus: rgba(61, 93, 227, 0.24);
+  --text-muted-strong: rgba(74, 97, 81, 0.88);
+  --text-muted-soft: rgba(74, 97, 81, 0.72);
+  --glass-control-bg: rgba(255, 255, 255, 0.46);
+  --button-glass-primary:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.16)),
+    linear-gradient(180deg, rgba(88, 162, 255, 0.18), rgba(245, 159, 58, 0.08));
+  --button-glass-secondary:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12)),
+    linear-gradient(180deg, rgba(88, 162, 255, 0.08), rgba(255, 255, 255, 0.04));
+  --button-hover-glow:
+    0 0 26px rgba(88, 162, 255, 0.14),
+    0 0 14px rgba(245, 159, 58, 0.1);
+  --page-bg-base:
+    linear-gradient(
+      140deg,
+      rgba(233, 238, 232, 0.9),
+      rgba(214, 225, 217, 0.88) 46%,
+      rgba(198, 210, 201, 0.9) 100%
+    );
+  --page-bg-image:
+    url("../back_ground_png/24e9727d10d947dcb56d7cf35d8b8ea1.jpeg_tplv-a9rns2rl98-image_raw_b.png");
+  --page-bg-overlay:
+    linear-gradient(180deg, rgba(248, 251, 247, 0.48), rgba(231, 239, 234, 0.82)),
+    radial-gradient(circle at 52% 12%, rgba(255, 247, 216, 0.24), transparent 18%);
+  --page-bg-blur: 7px;
+  --page-bg-brightness: 0.96;
+  font-family: var(--font-body, "Microsoft YaHei", "PingFang SC", sans-serif);
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgb(var(--color-text, 20 34 25));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: rgb(var(--color-text, 20 34 25));
+  background: var(--page-bg-base);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -2rem;
+  z-index: -2;
+  pointer-events: none;
+  background-image: var(--page-bg-overlay), var(--page-bg-image);
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-size: cover, cover;
+  filter: blur(var(--page-bg-blur)) brightness(var(--page-bg-brightness));
+  transform: scale(1.04);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      102deg,
+      rgba(255, 255, 255, 0.16) 0,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 22px
+    );
+  mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.75), transparent 88%);
+  opacity: 0.55;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
